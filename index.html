@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6750a4">
+    <title>QuoteBloom | Daily Inspiration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="/">✦ QuoteBloom</a>
+            <span class="header-note">A little inspiration, every day</span>
+        </header>
+
+        <section class="hero">
+            <p class="eyebrow">YOUR DAILY MOMENT OF INSPIRATION</p>
+            <h1>Words that move<br><span>you forward.</span></h1>
+            <p class="intro">Take a breath, find a thought that speaks to you, and keep going.</p>
+        </section>
+
+        <section class="quote-card" aria-live="polite">
+            <div class="quote-mark">“</div>
+            <p id="quote-text" class="quote-text">
+                {% if quote %}{{ quote["quote_text"] }}{% else %}Your next bit of inspiration is just one click away.{% endif %}
+            </p>
+            <p id="quote-author" class="quote-author">
+                {% if quote %}— {{ quote["author"] }}{% else %}— QuoteBloom{% endif %}
+            </p>
+            <div class="card-bottom">
+                <span class="sparkle">✧</span>
+                <button id="generate-button" class="generate-button" type="button">
+                    <span id="button-label">Generate new quote</span>
+                    <span aria-hidden="true"> ↗</span>
+                </button>
+            </div>
+            <p id="status-message" class="status-message" role="status"></p>
+        </section>
+
+        <section class="history-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">LOOK BACK</p>
+                    <h2>Your quote history</h2>
+                </div>
+                <span class="history-count" id="history-count">{{ history|length }} / 10 saved</span>
+            </div>
+            <div class="history-table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>QUOTE</th><th>AUTHOR</th><th>FETCHED AT</th></tr>
+                    </thead>
+                    <tbody id="history-body">
+                        {% for item in history %}
+                        <tr>
+                            <td>{{ item["quote_text"] }}</td>
+                            <td>{{ item["author"] }}</td>
+                            <td>{{ item["fetched_at"] }}</td>
+                        </tr>
+                        {% else %}
+                        <tr class="empty-row"><td colspan="3">Your fetched quotes will appear here.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>Made for curious minds <span>✦</span> QuoteBloom</footer>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
